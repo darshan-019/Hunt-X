@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Development — HUNT X</title>
+<link rel="stylesheet" href="../css/round-frontend.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="../index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="13" cy="13" r="11" stroke="#00A8FF" stroke-width="1.6"/>
+        <circle cx="13" cy="13" r="3.2" fill="#63E6FF"/>
+        <path d="M13 0V6M13 20V26M0 13H6M20 13H26" stroke="#00A8FF" stroke-width="1.6"/>
+      </svg>
+      HUNT<span style="color:var(--signal)">X</span>
+    </a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="navlinks">
+      <a href="../index.html" data-page="../index.html">Home</a>
+      <a href="../rounds.html" data-page="../rounds.html" class="active">Competition Rounds</a>
+      <a href="../rules.html" data-page="../rules.html">Rules</a>
+    </div>
+  </nav>
+</header>
+
+<div class="round-head">
+  <div class="wrap">
+    <div class="round-title">
+      <span class="stage-index">STAGE 02 / BUILD</span>
+      <h1>🎨 Frontend Development</h1>
+    </div>
+    <div class="round-stats">
+      <div class="stat">
+        <div class="stat-label">Time Left</div>
+        <div class="stat-value" id="timer">90:00</div>
+        <div class="progress" style="width:90px; margin-top:6px;"><div class="progress-fill" id="timer-fill" style="width:100%;"></div></div>
+      </div>
+      <a href="../rounds.html" class="btn btn-ghost" style="padding:10px 16px;">Exit</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="lab3">
+    <!-- reference -->
+    <div class="panel">
+      <div class="panel-head"><span><b>Reference</b> — recreate this</span><span>read-only</span></div>
+      <div class="ref-stage">
+        <iframe class="ref-frame" id="ref-frame" title="reference design"></iframe>
+      </div>
+    </div>
+
+    <!-- editor -->
+    <div class="panel">
+      <div class="panel-head"><span><b>Your Code</b> — HTML + CSS</span><span id="char-count">0 chars</span></div>
+      <textarea id="code-editor" spellcheck="false"></textarea>
+      <div class="grade-bar">
+        <span class="grade-score" id="grade-score">Not graded yet</span>
+        <button class="btn btn-primary" id="submit-btn" style="padding:9px 18px;">Submit for Grading →</button>
+      </div>
+    </div>
+
+    <!-- live preview -->
+    <div class="panel">
+      <div class="panel-head"><span><b>Live Preview</b> — your output</span><span><span class="live-dot" style="background:var(--build);"></span>updating</span></div>
+      <div class="preview-stage">
+        <iframe class="preview-frame" id="preview-frame" title="live preview"></iframe>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-note">HUNT X © 2026 </span>
+  </div>
+</footer>
+
+<script src="../js/store.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/round-frontend.js"></script>
+</body>
+</html>

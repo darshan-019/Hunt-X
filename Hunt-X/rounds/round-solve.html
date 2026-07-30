@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Problem Solving — HUNT X</title>
+<link rel="stylesheet" href="../css/round-solve.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="../index.html" class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="13" cy="13" r="11" stroke="#00A8FF" stroke-width="1.6"/>
+        <circle cx="13" cy="13" r="3.2" fill="#63E6FF"/>
+        <path d="M13 0V6M13 20V26M0 13H6M20 13H26" stroke="#00A8FF" stroke-width="1.6"/>
+      </svg>
+      HUNT<span style="color:var(--signal)">X</span>
+    </a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="navlinks">
+      <a href="../index.html" data-page="../index.html">Home</a>
+      <a href="../rounds.html" data-page="../rounds.html" class="active">Competition Rounds</a>
+      <a href="../rules.html" data-page="../rules.html">Rules</a>
+    </div>
+  </nav>
+</header>
+
+<div class="round-head">
+  <div class="wrap">
+    <div class="round-title">
+      <span class="stage-index">STAGE 03 / SOLVE</span>
+      <h1>🧠 Final Problem Solving</h1>
+    </div>
+    <div class="round-stats">
+      <div class="stat">
+        <div class="stat-label">Time Left</div>
+        <div class="stat-value" id="timer">60:00</div>
+        <div class="progress" style="width:90px; margin-top:6px;"><div class="progress-fill" id="timer-fill" style="width:100%;"></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Tests Passed</div>
+        <div class="stat-value" id="pass-count" style="color:var(--solve);">0 / 5</div>
+      </div>
+      <a href="../rounds.html" class="btn btn-ghost" style="padding:10px 16px;">Exit</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="lab2">
+    <!-- problem -->
+    <div class="panel">
+      <div class="panel-head"><span><b>Problem 1 of 1</b></span><span class="diff">Medium</span></div>
+      <div class="prob-body">
+        <h2>Pair Sum</h2>
+        <p>Given an array of integers <code class="mono">nums</code> and an integer <code class="mono">target</code>, return the indices of the two numbers that add up to <code class="mono">target</code>.</p>
+        <p>You may assume exactly one valid pair exists, and you may not use the same element twice. Return the indices as a two-element array, in either order.</p>
+
+        <div class="example"><b>Example 1</b><br>Input: nums = [2,7,11,15], target = 9<br>Output: [0,1]<br><span style="opacity:0.7;">// nums[0] + nums[1] == 9</span></div>
+        <div class="example"><b>Example 2</b><br>Input: nums = [3,2,4], target = 6<br>Output: [1,2]</div>
+
+        <div class="constraints">
+          CONSTRAINTS<br>
+          • 2 &le; nums.length &le; 10<sup>4</sup><br>
+          • Exactly one valid answer exists<br>
+          • Time limit: O(n<sup>2</sup>) or better recommended
+        </div>
+      </div>
+    </div>
+
+    <!-- editor -->
+    <div class="panel">
+      <div class="panel-head"><span><b>Solution</b> — JavaScript</span><span>function pairSum(nums, target)</span></div>
+      <textarea id="code-editor" spellcheck="false"></textarea>
+      <div class="run-bar">
+        <span id="run-status" style="font-family:var(--mono); font-size:12px; color:var(--mist);">Not run yet</span>
+        <button class="btn btn-primary" id="run-btn" style="padding:9px 18px;">Run Tests →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- test results, full width below -->
+  <div class="wrap" style="padding:24px 28px;">
+    <div class="section-num" style="margin-bottom:14px;">// HIDDEN TEST RESULTS</div>
+    <div id="test-results" class="hud" style="display:none;"><span class="bl"></span><span class="br"></span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-note">HUNT X © 2026 </span>
+  </div>
+</footer>
+
+<script src="../js/store.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/round-solve.js"></script>
+</body>
+</html>
