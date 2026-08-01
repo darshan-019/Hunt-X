@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HUNT X — Technical Competition Platform</title>
-<meta name="description" content="HUNT X — a three-stage technical competition: Debugging, Frontend Development, and Final Problem Solving.">
+<meta name="description" content="HUNT X — a four-round technical competition: Prompt Engineering, Debugging, Frontend Development, and Final Problem Solving.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -33,6 +33,8 @@
   /* --- stage accents (kept distinct from the primary chrome) --- */
   --debug:       #FF3B5C;
   --debug-dim:   #3a1420;
+  --prompt:      #F6B84A;
+  --prompt-dim:  #3a2a12;
   --build:       #9D5CFF;
   --build-dim:   #241a3a;
   --solve:       #2FFFC4;
@@ -166,6 +168,7 @@ header{
 .brand{ display:flex; align-items:center; gap:10px; font-family: var(--display); font-weight:700; font-size:19px; letter-spacing: 0.01em; transition: filter .2s ease; }
 .brand:hover{ filter: brightness(1.15); }
 .brand-mark{ width: 26px; height: 26px; flex-shrink:0; filter: drop-shadow(0 0 6px rgba(0,168,255,0.75)); }
+.brand-logo{ width:38px; height:38px; object-fit:cover; border-radius:50%; flex-shrink:0; box-shadow:0 0 12px rgba(0,168,255,0.5); }
 .navlinks{ display:flex; align-items:center; gap: 4px; }
 .navlinks a{
   font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;
@@ -218,9 +221,11 @@ header{
 .hud:hover::before, .hud:hover::after, .hud:hover .bl, .hud:hover .br{ width:24px; height:24px; opacity:1; filter: drop-shadow(0 0 6px rgba(47,212,255,0.8)); }
 
 .hud.c-debug::before, .hud.c-debug::after, .hud.c-debug .bl, .hud.c-debug .br{ border-color: var(--debug); }
+.hud.c-prompt::before, .hud.c-prompt::after, .hud.c-prompt .bl, .hud.c-prompt .br{ border-color: var(--prompt); }
 .hud.c-build::before, .hud.c-build::after, .hud.c-build .bl, .hud.c-build .br{ border-color: var(--build); }
 .hud.c-solve::before, .hud.c-solve::after, .hud.c-solve .bl, .hud.c-solve .br{ border-color: var(--solve); }
 .hud.c-debug:hover{ box-shadow: var(--shadow-elev), 0 0 24px rgba(255,59,92,0.25); }
+.hud.c-prompt:hover{ box-shadow: var(--shadow-elev), 0 0 24px rgba(246,184,74,0.25); }
 .hud.c-build:hover{ box-shadow: var(--shadow-elev), 0 0 24px rgba(157,92,255,0.25); }
 .hud.c-solve:hover{ box-shadow: var(--shadow-elev), 0 0 24px rgba(47,255,196,0.25); }
 
@@ -278,9 +283,18 @@ header{
 .section-desc{ max-width:520px; color: var(--text-2); font-size:15px; }
 
 /* ---------- stage cards ---------- */
-.stages{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stages{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .stage-card{ display:flex; flex-direction:column; gap:18px; }
-.stage-icon{ font-size: 26px; filter: drop-shadow(0 0 10px rgba(0,168,255,0.35)); }
+.stage-icon{
+  width:52px; height:52px; display:grid; place-items:center; border:1px solid currentColor;
+  border-radius:14px; background:color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow:0 0 20px color-mix(in srgb, currentColor 18%, transparent);
+}
+.stage-icon svg{ width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.icon-prompt{ color:var(--prompt); }
+.icon-debug{ color:var(--debug); }
+.icon-build{ color:var(--build); }
+.icon-solve{ color:var(--solve); }
 .stage-index{ font-family: var(--mono); font-size:11px; color: var(--text-2); letter-spacing:0.14em; }
 .stage-card h3{ font-size: 21px; font-family: var(--display); }
 .stage-card p{ font-size: 14px; }
@@ -308,6 +322,17 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
   .hero{ padding: 56px 0 48px; }
 }
 
+@media (max-width: 600px){
+  .wrap{ padding-left:18px; padding-right:18px; }
+  .hud{ padding:20px; }
+  .stage-meta{ flex-wrap:wrap; gap:8px 14px; }
+  .btn{ width:100%; justify-content:center; }
+}
+
+@media (min-width: 861px) and (max-width: 1120px){
+  .stages{ grid-template-columns: repeat(2, 1fr); }
+}
+
 
 </style>
 </head>
@@ -316,11 +341,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
 <header>
   <nav class="nav wrap">
     <a href="index.html" class="brand">
-      <svg class="brand-mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="13" cy="13" r="11" stroke="#00A8FF" stroke-width="1.6"/>
-        <circle cx="13" cy="13" r="3.2" fill="#63E6FF"/>
-        <path d="M13 0V6M13 20V26M0 13H6M20 13H26" stroke="#00A8FF" stroke-width="1.6"/>
-      </svg>
+      <img class="brand-logo" src="huntx logo.jpeg" alt="HUNT X logo">
       HUNT<span style="color:var(--signal)">X</span>
     </a>
     <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -338,7 +359,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
   <section class="hero">
     <div class="wrap">
       <h1>HUNT&nbsp;X</h1>
-      <p class="hero-sub">Test your debugging skills, frontend creativity, and problem-solving abilities in a three-stage technical competition. Track down what's broken. Build what's asked. Solve what's hidden.</p>
+      <p class="hero-sub">Test your prompt engineering, debugging, frontend creativity, and problem-solving abilities in a four-round technical competition. Prompt with precision. Track down what's broken. Build what's asked. Solve what's hidden.</p>
       <div class="hero-cta">
         <a href="rounds.html" class="btn btn-primary">Start Competition →</a>
         <a href="rules.html" class="btn btn-ghost">View Rules</a>
@@ -360,17 +381,30 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="section-num">// 03 STAGES</div>
-          <h2>Three stages. One champion.</h2>
+          <div class="section-num">// 04 ROUNDS</div>
+          <h2>Four rounds. One champion.</h2>
         </div>
-        <p class="section-desc">Each round tests a different discipline. Clear all three, in order, to be crowned HUNT X champion.</p>
+        <p class="section-desc">Each round tests a different discipline. Clear all four, in order, to be crowned HUNT X champion.</p>
       </div>
 
       <div class="stages">
+        <div class="hud c-prompt stage-card">
+          <span class="bl"></span><span class="br"></span>
+          <div class="stage-index" style="color:var(--prompt)">ROUND 01 / PROMPT</div>
+          <div class="stage-icon icon-prompt" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5h14v11H9l-4 4v-15Z"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg>
+          </div>
+          <h3>Prompt Engineering</h3>
+          <p>Turn a brief into clear, effective AI prompts. Strategy, structure, and precision set the pace.</p>
+          <div class="stage-meta"><span>✦ AI STRATEGY</span><span>◈ OUTPUT-SCORED</span></div>
+        </div>
+
         <div class="hud c-debug stage-card">
           <span class="bl"></span><span class="br"></span>
-          <div class="stage-index" style="color:var(--debug)">STAGE 01 / DEBUG</div>
-          <div class="stage-icon">🐞</div>
+          <div class="stage-index" style="color:var(--debug)">ROUND 02 / DEBUG</div>
+          <div class="stage-icon icon-debug" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 9h6v10H9zM12 9V5M8 5l2 2M16 5l-2 2M9 12H5M9 16H5M15 12h4M15 16h4M9 19l-2 2M15 19l2 2"/><path d="M9 9h6"/></svg>
+          </div>
           <h3>Debugging Challenge</h3>
           <p>Hunt down bugs in broken code under a ticking clock. Precision and speed decide the winner.</p>
           <div class="stage-meta"><span>⏱ TIMED</span><span>⚡ ACCURACY-SCORED</span></div>
@@ -378,8 +412,10 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
 
         <div class="hud c-build stage-card">
           <span class="bl"></span><span class="br"></span>
-          <div class="stage-index" style="color:var(--build)">STAGE 02 / BUILD</div>
-          <div class="stage-icon">🎨</div>
+          <div class="stage-index" style="color:var(--build)">ROUND 03 / BUILD</div>
+          <div class="stage-icon icon-build" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M8 13l2.5-2.5L13 13l1.5-1.5L18 15"/></svg>
+          </div>
           <h3>Frontend Development</h3>
           <p>Recreate a pixel-accurate, responsive UI from a reference design with live preview grading.</p>
           <div class="stage-meta"><span>🖥 LIVE PREVIEW</span><span>📐 PIXEL-GRADED</span></div>
@@ -387,8 +423,10 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
 
         <div class="hud c-solve stage-card">
           <span class="bl"></span><span class="br"></span>
-          <div class="stage-index" style="color:var(--solve)">STAGE 03 / SOLVE</div>
-          <div class="stage-icon">🧠</div>
+          <div class="stage-index" style="color:var(--solve)">ROUND 04 / SOLVE</div>
+          <div class="stage-icon icon-solve" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v.35A3.5 3.5 0 0 0 6 9.8v.7A3.5 3.5 0 0 0 8 13.7V15a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-1.3a3.5 3.5 0 0 0 2-3.2v-.7a3.5 3.5 0 0 0-3-3.45V6a3 3 0 0 0-3-3Z"/><path d="M9 10h6M12 7v7M10 18v3h4v-3"/></svg>
+          </div>
           <h3>Final Problem Solving</h3>
           <p>A LeetCode-style algorithmic gauntlet with hidden test cases and real-time scoring.</p>
           <div class="stage-meta"><span>🧪 HIDDEN TESTS</span><span>📡 REALTIME</span></div>

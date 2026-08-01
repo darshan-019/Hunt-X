@@ -165,6 +165,7 @@ header{
 .brand{ display:flex; align-items:center; gap:10px; font-family: var(--display); font-weight:700; font-size:19px; letter-spacing: 0.01em; transition: filter .2s ease; }
 .brand:hover{ filter: brightness(1.15); }
 .brand-mark{ width: 26px; height: 26px; flex-shrink:0; filter: drop-shadow(0 0 6px rgba(0,168,255,0.75)); }
+.brand-logo{ width:38px; height:38px; object-fit:cover; border-radius:50%; flex-shrink:0; box-shadow:0 0 12px rgba(0,168,255,0.5); }
 .navlinks{ display:flex; align-items:center; gap: 4px; }
 .navlinks a{
   font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase;
@@ -307,6 +308,14 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
   .hero{ padding: 56px 0 48px; }
 }
 
+@media (max-width: 600px){
+  .wrap{ padding-left:18px; padding-right:18px; }
+  .hud{ padding:20px; }
+  .rule-item{ grid-template-columns:40px 1fr; gap:12px; padding:18px 0; }
+  .rule-item:hover{ padding-left:8px; }
+  .rule-num{ width:34px; height:34px; font-size:11px; }
+}
+
 
 
 /* ============ rules.html — page-specific styles ============ */
@@ -328,11 +337,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
 <header>
   <nav class="nav wrap">
     <a href="index.html" class="brand">
-      <svg class="brand-mark" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="13" cy="13" r="11" stroke="#00A8FF" stroke-width="1.6"/>
-        <circle cx="13" cy="13" r="3.2" fill="#63E6FF"/>
-        <path d="M13 0V6M13 20V26M0 13H6M20 13H26" stroke="#00A8FF" stroke-width="1.6"/>
-      </svg>
+      <img class="brand-logo" src="huntx logo.jpeg" alt="HUNT X logo">
       HUNT<span style="color:var(--signal)">X</span>
     </a>
     <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
@@ -363,48 +368,72 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
         <div class="rule-item">
           <div class="rule-num">01</div>
           <div>
-            <h3>Timing</h3>
-            <p>Each round has a hard time limit shown on the Rounds page. Submissions after the timer ends are not scored, no exceptions.</p>
+            <h3>Mobile Phones</h3>
+            <p>Mobile phones are not allowed during the event.</p>
           </div>
         </div>
 
         <div class="rule-item">
           <div class="rule-num">02</div>
           <div>
-            <h3>Allowed resources</h3>
-            <p>Official documentation and your own prior notes are permitted. Pre-written solutions, other participants' code, or outside help are not.</p>
+            <h3>No Communication During Rounds</h3>
+            <p>Communication and discussion between team members and other participants is strictly prohibited during the rounds.</p>
           </div>
         </div>
 
         <div class="rule-item">
           <div class="rule-num">03</div>
           <div>
-            <h3>Scoring</h3>
-            <p>Debugging is scored on bugs fixed and time remaining. Frontend is scored on pixel accuracy and responsiveness. Problem Solving is scored on hidden test cases passed.</p>
+            <h3>No AI Tools</h3>
+            <p>No AI tools are allowed at any stage of the competition.</p>
           </div>
         </div>
 
         <div class="rule-item">
           <div class="rule-num">04</div>
           <div>
-            <h3>Access</h3>
-            <p>All three rounds are open from the start — enter any round, in any order, whenever you're ready.</p>
+            <h3>Round Time Limits</h3>
+            <p>Round 1: 15 minutes<br>Round 2: 20 minutes<br>Round 3: 20 minutes<br>Round 4: 25 minutes</p>
           </div>
         </div>
 
         <div class="rule-item">
           <div class="rule-num">05</div>
           <div>
-            <h3>Conduct</h3>
-            <p>Harassment, sabotage, or attempts to access another participant's submission are grounds for immediate disqualification.</p>
+            <h3>Cheating</h3>
+            <p>Any team found cheating will be immediately disqualified from the competition.</p>
           </div>
         </div>
 
         <div class="rule-item">
           <div class="rule-num">06</div>
           <div>
-            <h3>Disputes</h3>
-            <p>Score disputes must be raised to the committee within 15 minutes of results being posted. The committee's ruling is final.</p>
+            <h3>Entry Fee</h3>
+            <p>Entry fee: ₹100 per team.</p>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-num">07</div>
+          <div>
+            <h3>Team Size</h3>
+            <p>A team may have a maximum of 2 members.</p>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-num">08</div>
+          <div>
+            <h3>One Lifeline</h3>
+            <p>Each team gets one lifeline that can be used only once during the event. Using the lifeline results in a 5-minute penalty.</p>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <div class="rule-num">09</div>
+          <div>
+            <h3>Committee Decision</h3>
+            <p>The committee's decision will be final in all matters related to the competition.</p>
           </div>
         </div>
 
