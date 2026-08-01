@@ -1,5 +1,4 @@
 // ============ store.js — shared client-side data layer ============
-// This is a static prototype: there is no server. "Persistence" means
 // localStorage in this browser only. Round definitions and challenge
 // content live here and are read by rounds.html and the three round
 // pages so the whole prototype behaves like one connected app.
@@ -9,6 +8,11 @@ const HUNTX_STORE_KEY = 'huntx_store_v1';
 
 const HUNTX_DEFAULTS = {
   rounds: {
+    prompt: {
+      key: 'prompt', label: 'Prompt Engineering', icon: '✍️', color: 'prompt',
+      timeLimitMin: 15, maxPts: 50,
+      blurb: "Convert briefs into clear, testable AI prompts with precision and clarity."
+    },
     debug: {
       key: 'debug', label: 'Debugging Challenge', icon: '🐞', color: 'debug',
       timeLimitMin: 20, maxPts: 100,
@@ -16,12 +20,12 @@ const HUNTX_DEFAULTS = {
     },
     build: {
       key: 'build', label: 'Frontend Development', icon: '🎨', color: 'build',
-      timeLimitMin: 30, maxPts: 150,
+      timeLimitMin: 20, maxPts: 150,
       blurb: "Recreate a pixel-accurate, responsive UI from a reference design with live preview grading."
     },
     solve: {
       key: 'solve', label: 'Final Problem Solving', icon: '🧠', color: 'solve',
-      timeLimitMin: 30, maxPts: 200,
+      timeLimitMin: 25, maxPts: 200,
       blurb: "A LeetCode-style algorithmic gauntlet with hidden test cases and real-time scoring."
     }
   },

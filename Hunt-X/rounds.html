@@ -439,7 +439,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
           <h3 style="font-size:20px; margin-bottom:6px;">Frontend Development</h3>
           <p style="font-size:14px;">Recreate a pixel-accurate, responsive UI from a reference design with live preview grading.</p>
           <div class="stage-meta" style="border-top:none; padding-top:10px; margin-top:10px; flex-wrap:wrap;">
-            <span>⏱ 30 MIN LIMIT</span><span>🎯 150 PTS MAX</span>
+            <span>⏱ 20 MIN LIMIT</span><span>🎯 150 PTS MAX</span>
           </div>
         </div>
         <a href="rounds/round-frontend.html" class="btn btn-primary">Start →</a>
@@ -455,7 +455,7 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
           <h3 style="font-size:20px; margin-bottom:6px;">Final Problem Solving</h3>
           <p style="font-size:14px;">A LeetCode-style algorithmic gauntlet with hidden test cases and real-time scoring.</p>
           <div class="stage-meta" style="border-top:none; padding-top:10px; margin-top:10px; flex-wrap:wrap;">
-            <span>⏱ 30 MIN LIMIT</span><span>🎯 200 PTS MAX</span>
+            <span>⏱ 20 MIN LIMIT</span><span>🎯 200 PTS MAX</span>
           </div>
         </div>
         <a href="rounds/round-solve.html" class="btn btn-primary">Start →</a>
@@ -471,22 +471,36 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
   </div>
 </footer>
 
+<script src="js/store.js"></script>
 <script>
-  document.getElementById('access-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    const password = document.getElementById('competition-password');
-    const error = document.getElementById('access-error');
+  // Update displayed time limits from store and wire access form
+  (function () {
+    const data = huntxLoad();
+    try {
+      const debugCard = document.querySelector('.round-card.c-debug .stage-meta span');
+      const buildCard = document.querySelector('.round-card.c-build .stage-meta span');
+      const solveCard = document.querySelector('.round-card.c-solve .stage-meta span');
+      if (debugCard) debugCard.textContent = `⏱ ${data.rounds.debug.timeLimitMin} MIN LIMIT`;
+      if (buildCard) buildCard.textContent = `⏱ ${data.rounds.build.timeLimitMin} MIN LIMIT`;
+      if (solveCard) solveCard.textContent = `⏱ ${data.rounds.solve.timeLimitMin} MIN LIMIT`;
+    } catch (e) { /* ignore */ }
 
-    if (password.value === 'XY!912') {
-      sessionStorage.setItem('huntx-rounds-access', 'granted');
-      document.documentElement.classList.remove('rounds-locked');
-      password.value = '';
-      return;
-    }
+    document.getElementById('access-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const password = document.getElementById('competition-password');
+      const error = document.getElementById('access-error');
 
-    error.textContent = 'Incorrect password. Please try again.';
-    password.select();
-  });
+      if (password.value === 'XY!912') {
+        sessionStorage.setItem('huntx-rounds-access', 'granted');
+        document.documentElement.classList.remove('rounds-locked');
+        password.value = '';
+        return;
+      }
+
+      error.textContent = 'Incorrect password. Please try again.';
+      password.select();
+    });
+  })();
 </script>
 <script src="js/common.js"></script>
 </body>

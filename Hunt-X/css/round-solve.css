@@ -338,6 +338,14 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
     border:none; padding:16px; resize:none; line-height:1.6; tab-size:2;
   }
   textarea#code-editor:focus{ outline:none; box-shadow: inset 0 0 0 1px rgba(0,168,255,0.35); }
+  .CodeMirror{ flex:1; min-height:300px; height:auto; background:rgba(0,4,10,.85); font:13px var(--mono); }
+  .panel-head select{ margin-left:8px; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:5px; padding:4px; font-family:var(--mono); }
+  .input-label{ display:block; padding:9px 16px 5px; border-top:1px solid var(--border); color:var(--text-2); font:11px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+  .custom-input{ min-height:90px; width:100%; resize:vertical; padding:10px 16px; background:rgba(0,4,10,.7); color:var(--text); border:0; font:12px/1.5 var(--mono); }
+  .action-buttons{ display:flex; gap:9px; flex-wrap:wrap; }
+  .output-console{ min-height:160px; }
+  .console-meta{ color:var(--secondary); font:12px var(--mono); margin-bottom:10px; }
+  .output-console pre{ margin:0; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--text); font:13px/1.6 var(--mono); }
 
   .run-bar{ padding:14px 16px; border-top:1px solid var(--border); background: rgba(13,17,23,0.55); backdrop-filter: blur(10px); display:flex; align-items:center; justify-content:space-between; gap:12px; }
 

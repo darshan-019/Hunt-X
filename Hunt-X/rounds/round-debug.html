@@ -1,78 +1,79 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Debugging Challenge — HUNT X</title>
-<link rel="stylesheet" href="../css/round-debug.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging Challenge — HUNT X</title>
+    <link rel="stylesheet" href="../css/round-debug.css">
+    <link rel="stylesheet" href="../codemirror-5.65.21/lib/codemirror.css">
+    <link rel="stylesheet" href="../codemirror-5.65.21/theme/dracula.css">
 </head>
+
 <body>
-
-<header>
-  <nav class="nav wrap">
-    <a href="../index.html" class="brand">
-      <img class="brand-logo" src="../huntx logo.jpeg" alt="HUNT X logo">
-      HUNT<span style="color:var(--signal)">X</span>
-    </a>
-    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <div class="navlinks">
-      <a href="../index.html" data-page="../index.html">Home</a>
-      <a href="../rounds.html" data-page="../rounds.html" class="active">Competition Rounds</a>
-      <a href="../rules.html" data-page="../rules.html">Rules</a>
+    <header>
+        <nav class="nav wrap"><a href="../index.html" class="brand"><img class="brand-logo" src="../huntx logo.jpeg"
+                    alt="HUNT X logo">HUNT<span style="color:var(--signal)">X</span></a><button class="hamburger"
+                aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+            <div class="navlinks"><a href="../index.html">Home</a><a href="../rounds.html" class="active">Competition
+                    Rounds</a><a href="../rules.html">Rules</a></div>
+        </nav>
+    </header>
+    <div class="round-head">
+        <div class="wrap">
+            <div class="round-title"><span class="stage-index">ROUND 02 / DEBUG</span>
+                <h1>Debugging Challenge</h1>
+            </div>
+            <div class="round-stats">
+                <div class="stat">
+                    <div class="stat-label">Time Left</div>
+                    <div class="stat-value" id="timer">45:00</div>
+                    <div class="progress" style="width:90px;margin-top:6px">
+                        <div class="progress-fill" id="timer-fill" style="width:100%"></div>
+                    </div>
+                </div><a href="../rounds.html" class="btn btn-ghost" style="padding:10px 16px">Exit</a>
+            </div>
+        </div>
     </div>
-  </nav>
-</header>
-
-<div class="round-head">
-  <div class="wrap">
-    <div class="round-title">
-      <span class="stage-index">ROUND 02 / DEBUG</span>
-      <h1><svg class="round-title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h6v10H9zM12 9V5M8 5l2 2M16 5l-2 2M9 12H5M9 16H5M15 12h4M15 16h4M9 19l-2 2M15 19l2 2"/></svg>Debugging Challenge</h1>
-    </div>
-    <div class="round-stats">
-      <div class="stat">
-        <div class="stat-label">Time Left</div>
-        <div class="stat-value" id="timer">45:00</div>
-        <div class="progress" style="width:90px; margin-top:6px;"><div class="progress-fill" id="timer-fill" style="width:100%;"></div></div>
-      </div>
-      <div class="stat">
-        <div class="stat-label">Bugs Found</div>
-        <div class="stat-value" id="found-count" style="color:var(--debug);">0 / 5</div>
-      </div>
-      <a href="../rounds.html" class="btn btn-ghost" style="padding:10px 16px;">Exit</a>
-    </div>
-  </div>
-</div>
-
-<main>
-  <div class="lab">
-    <!-- code -->
-    <div class="code-pane" id="code-pane"></div>
-
-    <!-- side panel -->
-    <div class="side">
-      <div>
-        <h3>// Briefing</h3>
-        <p class="instructions">Three files ship with a total of <b>5 known bugs</b>. Click a <b>line number</b> to flag it as buggy. Flag every line you believe is broken across all three files, then hit <b>Check Answers</b>. Score is 20 pts per correctly-identified bug, minus 5 pts per wrong flag.</p>
-      </div>
-      <div>
-        <h3>// Progress</h3>
-        <div class="bugcount"><span id="flag-count">0</span><span> lines flagged</span></div>
-      </div>
-      <button class="btn btn-primary" id="check-btn" style="justify-content:center;">Check Answers →</button>
-      <div id="results"></div>
-    </div>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span class="foot-note">HUNT X © 2026 </span>
-  </div>
-</footer>
-
-<script src="../js/store.js"></script>
-<script src="../js/common.js"></script>
-<script src="../js/round-debug.js"></script>
+    <main>
+        <div class="lab">
+            <section class="editor-panel">
+                <div class="panel-head"><span><b>Buggy source</b></span><label>Language <select id="language-selector"
+                            aria-label="Programming language">
+                            <option value="C">C</option>
+                            <option value="Cpp">C++</option>
+                            <option value="Java">Java</option>
+                            <option value="Python">Python</option>
+                            <option value="JavaScript">JavaScript</option>
+                        </select></label></div><textarea id="code-editor" spellcheck="false"></textarea>
+            </section>
+            <section class="side">
+                <div>
+                    <h3>// Briefing</h3>
+                    <p class="instructions">Fix the preloaded program. It reads a number followed by that many integers
+                        and should print their sum. Run it with custom input until the fix is ready.</p>
+                </div><label class="input-label" for="custom-input">Custom input</label><textarea id="custom-input"
+                    class="custom-input" spellcheck="false">4
+2 7 11 15</textarea>
+                <div class="action-buttons"><button class="btn btn-ghost" id="run-btn" type="button">Run</button><button
+                        class="btn btn-primary" id="submit-btn" type="button">Submit Fix</button></div>
+                <div class="output-console" aria-live="polite">
+                    <div class="console-meta" id="console-meta">Waiting for a program run.</div>
+                    <pre id="console-output">Output will appear here.</pre>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="wrap"><span class="foot-note">HUNT X © 2026</span></div>
+    </footer>
+    <script src="../js/store.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../codemirror-5.65.21/lib/codemirror.js"></script>
+    <script src="../codemirror-5.65.21/mode/clike/clike.js"></script>
+    <script src="../codemirror-5.65.21/mode/python/python.js"></script>
+    <script src="../codemirror-5.65.21/mode/javascript/javascript.js"></script>
+    <script src="../js/round-debug.js"></script>
 </body>
+
 </html>
