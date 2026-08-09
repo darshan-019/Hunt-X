@@ -1,0 +1,37 @@
+{
+  "adminResetCode": "RS!T4",
+  "debug": {
+    "maxScore": 100,
+    "timeLimitMin": 20,
+    "unlockCode": "DR!02",
+    "hiddenTests": [
+      { "input": "4\n2 7 11 15", "expect": "35" },
+      { "input": "3\n1 2 3", "expect": "6" },
+      { "input": "5\n10 20 30 40 50", "expect": "150" }
+    ]
+  },
+  "solve": {
+    "maxScore": 200,
+    "timeLimitMin": 25,
+    "unlockCode": "PS!04",
+    "hiddenTests": [
+      { "nums": [2, 7, 11, 15], "target": 9, "expect": [0, 1], "public": true },
+      { "nums": [3, 2, 4], "target": 6, "expect": [1, 2], "public": false },
+      { "nums": [3, 3], "target": 6, "expect": [0, 1], "public": false },
+      { "nums": [1, 5, 3, 9, 2], "target": 11, "expect": [3, 4], "public": false },
+      { "nums": [-3, 4, 3, 90], "target": 0, "expect": [0, 2], "public": false }
+    ]
+  },
+  "build": {
+    "maxScore": 150,
+    "timeLimitMin": 20,
+    "unlockCode": "FER!03",
+    "checklist": [
+      { "label": "Uses flexbox", "needle": "display:flex" },
+      { "label": "Rounded corners", "needle": "border-radius" },
+      { "label": "Drop shadow", "needle": "box-shadow" },
+      { "label": "Badge element present", "needle": "badge" },
+      { "label": "Button element present", "needle": "<button" }
+    ]
+  }
+}

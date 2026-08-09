@@ -8,6 +8,20 @@
 </head>
 <body>
 
+<section class="access-gate" id="round-gate" aria-labelledby="round-gate-title">
+  <div class="hud access-panel">
+    <span class="bl"></span><span class="br"></span>
+    <h1 id="round-gate-title">Round Locked</h1>
+    <p>Enter the round code announced by the organizers to start the Frontend Development clock.</p>
+    <form class="access-form" id="round-gate-form">
+      <label for="round-gate-code">ROUND CODE</label>
+      <input id="round-gate-code" type="text" autocomplete="off" required autofocus>
+      <p class="access-error" id="round-gate-error" role="alert" aria-live="polite"></p>
+      <button class="btn btn-primary" type="submit" style="justify-content:center;">Unlock Round →</button>
+    </form>
+  </div>
+</section>
+
 <header>
   <nav class="nav wrap">
     <a href="../index.html" class="brand">
@@ -32,7 +46,7 @@
     <div class="round-stats">
       <div class="stat">
         <div class="stat-label">Time Left</div>
-        <div class="stat-value" id="timer">90:00</div>
+        <div class="stat-value" id="timer">--:--</div>
         <div class="progress" style="width:90px; margin-top:6px;"><div class="progress-fill" id="timer-fill" style="width:100%;"></div></div>
       </div>
       <a href="../rounds.html" class="btn btn-ghost" style="padding:10px 16px;">Exit</a>
@@ -58,6 +72,7 @@
         <span class="grade-score" id="grade-score">Not graded yet</span>
         <button class="btn btn-primary" id="submit-btn" style="padding:9px 18px;">Submit for Grading →</button>
       </div>
+      <div id="test-results" class="tests build-results"></div>
     </div>
 
     <!-- live preview -->

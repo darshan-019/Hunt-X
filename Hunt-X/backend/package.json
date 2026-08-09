@@ -1,0 +1,14 @@
+{
+  "name": "huntx-backend",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node reset-data.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.3.0",
+    "compilex": "^0.7.4",
+    "express": "^5.2.1"
+  }
+}

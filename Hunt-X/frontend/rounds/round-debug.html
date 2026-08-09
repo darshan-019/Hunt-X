@@ -11,6 +11,19 @@
 </head>
 
 <body>
+    <section class="access-gate" id="round-gate" aria-labelledby="round-gate-title">
+        <div class="hud access-panel">
+            <span class="bl"></span><span class="br"></span>
+            <h1 id="round-gate-title">Round Locked</h1>
+            <p>Enter the round code announced by the organizers to start the Debugging Challenge clock.</p>
+            <form class="access-form" id="round-gate-form">
+                <label for="round-gate-code">ROUND CODE</label>
+                <input id="round-gate-code" type="text" autocomplete="off" required autofocus>
+                <p class="access-error" id="round-gate-error" role="alert" aria-live="polite"></p>
+                <button class="btn btn-primary" type="submit" style="justify-content:center;">Unlock Round →</button>
+            </form>
+        </div>
+    </section>
     <header>
         <nav class="nav wrap"><a href="../index.html" class="brand"><img class="brand-logo" src="../huntx logo.jpeg"
                     alt="HUNT X logo">HUNT<span style="color:var(--signal)">X</span></a><button class="hamburger"
@@ -27,7 +40,7 @@
             <div class="round-stats">
                 <div class="stat">
                     <div class="stat-label">Time Left</div>
-                    <div class="stat-value" id="timer">45:00</div>
+                    <div class="stat-value" id="timer">--:--</div>
                     <div class="progress" style="width:90px;margin-top:6px">
                         <div class="progress-fill" id="timer-fill" style="width:100%"></div>
                     </div>
@@ -51,7 +64,8 @@
                 <div>
                     <h3>// Briefing</h3>
                     <p class="instructions">Fix the preloaded program. It reads a number followed by that many integers
-                        and should print their sum. Run it with custom input until the fix is ready.</p>
+                        and should print their sum. Use <b>Run</b> with the custom input below to test your fix — <b>Submit
+                        Fix</b> grades your code against 3 hidden test cases, not this input box.</p>
                 </div><label class="input-label" for="custom-input">Custom input</label><textarea id="custom-input"
                     class="custom-input" spellcheck="false">4
 2 7 11 15</textarea>
@@ -61,6 +75,7 @@
                     <div class="console-meta" id="console-meta">Waiting for a program run.</div>
                     <pre id="console-output">Output will appear here.</pre>
                 </div>
+                <div id="test-results" class="tests" aria-live="polite"></div>
             </section>
         </div>
     </main>

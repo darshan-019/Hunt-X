@@ -3,12 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Competition Rounds — HUNT X</title>
-<script>
-  if (sessionStorage.getItem('huntx-rounds-access') !== 'granted') {
-    document.documentElement.classList.add('rounds-locked');
-  }
-</script>
+<title>HUNT X — Technical Competition Platform</title>
+<meta name="description" content="HUNT X — a four-round technical competition: Prompt Engineering, Debugging, Frontend Development, and Final Problem Solving.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -69,8 +65,8 @@ html{ scroll-behavior: smooth; }
 html{ scrollbar-color: var(--border) var(--bg); }
 
 @keyframes pageEnter{
-  from{ opacity:0; transform: translateY(10px); }
-  to{ opacity:1; transform: translateY(0); }
+  from{ opacity:0; }
+  to{ opacity:1; }
 }
 @keyframes fadeInUp{
   from{ opacity:0; transform: translateY(18px); }
@@ -116,24 +112,6 @@ body::before{
 }
 
 a{ color: inherit; text-decoration:none; }
-
-html.rounds-locked body > header,
-html.rounds-locked body > main,
-html.rounds-locked body > footer{ visibility:hidden; }
-.access-gate{
-  position:fixed; inset:0; z-index:300; display:none; place-items:center; padding:24px;
-  background:rgba(5,7,13,0.82); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-}
-html.rounds-locked .access-gate{ display:grid; }
-.access-panel{ width:min(100%, 420px); text-align:center; }
-.access-logo{ width:86px; height:86px; object-fit:cover; border-radius:50%; margin:0 auto 20px; box-shadow:0 0 28px rgba(0,168,255,0.55); }
-.access-panel h1{ font-size:clamp(28px, 7vw, 38px); margin-bottom:10px; }
-.access-panel p{ font-size:14px; margin-bottom:22px; }
-.access-form{ display:flex; flex-direction:column; gap:12px; }
-.access-form label{ text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--secondary); }
-.access-form input{ width:100%; padding:13px 14px; border:1px solid var(--border); border-radius:var(--radius); background:rgba(0,4,10,.7); color:var(--text); font:600 15px var(--mono); outline:none; }
-.access-form input:focus{ border-color:var(--secondary); box-shadow:0 0 0 3px rgba(47,212,255,.12); }
-.access-error{ min-height:20px; margin:0; color:var(--debug); font:12px var(--mono); }
 h1,h2,h3{ font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 p{ margin: 0; color: var(--text-2); }
 code, .mono{ font-family: var(--mono); }
@@ -305,9 +283,18 @@ header{
 .section-desc{ max-width:520px; color: var(--text-2); font-size:15px; }
 
 /* ---------- stage cards ---------- */
-.stages{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stages{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .stage-card{ display:flex; flex-direction:column; gap:18px; }
-.stage-icon{ font-size: 26px; filter: drop-shadow(0 0 10px rgba(0,168,255,0.35)); }
+.stage-icon{
+  width:52px; height:52px; display:grid; place-items:center; border:1px solid currentColor;
+  border-radius:14px; background:color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow:0 0 20px color-mix(in srgb, currentColor 18%, transparent);
+}
+.stage-icon svg{ width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.icon-prompt{ color:var(--prompt); }
+.icon-debug{ color:var(--debug); }
+.icon-build{ color:var(--build); }
+.icon-solve{ color:var(--solve); }
 .stage-index{ font-family: var(--mono); font-size:11px; color: var(--text-2); letter-spacing:0.14em; }
 .stage-card h3{ font-size: 21px; font-family: var(--display); }
 .stage-card p{ font-size: 14px; }
@@ -335,42 +322,21 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
   .hero{ padding: 56px 0 48px; }
 }
 
-
-/* ============ rounds.html — page-specific styles ============ */
-
-.round-card{ display:grid; grid-template-columns: 90px 1fr auto; gap:24px; align-items:center; }
-.round-card .stage-icon{ width:64px; height:64px; display:grid; place-items:center; border:1px solid currentColor; border-radius:16px; background:color-mix(in srgb, currentColor 10%, transparent); box-shadow:0 0 20px color-mix(in srgb, currentColor 18%, transparent); }
-.round-card .stage-icon svg{ width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-.icon-prompt{ color:var(--prompt); }.icon-debug{ color:var(--debug); }.icon-build{ color:var(--build); }.icon-solve{ color:var(--solve); }
-
-@media (max-width: 720px){
+@media (max-width: 600px){
   .wrap{ padding-left:18px; padding-right:18px; }
   .hud{ padding:20px; }
-  .round-card{ grid-template-columns: 1fr; text-align:center; gap:14px; }
-  .round-card .stage-index + .badge{ margin-left:0; }
-  .round-card > div:first-child{ justify-self:center; }
-  .round-card .stage-meta{ justify-content:center; }
-  .round-card > div:nth-child(3) > div{ align-items:center !important; }
+  .stage-meta{ flex-wrap:wrap; gap:8px 14px; }
+  .btn{ width:100%; justify-content:center; }
 }
+
+@media (min-width: 861px) and (max-width: 1120px){
+  .stages{ grid-template-columns: repeat(2, 1fr); }
+}
+
 
 </style>
 </head>
 <body>
-
-<section class="access-gate" aria-labelledby="access-title">
-  <div class="hud access-panel">
-    <span class="bl"></span><span class="br"></span>
-    <img class="access-logo" src="huntx logo.jpeg" alt="HUNT X logo">
-    <h1 id="access-title">Competition Access</h1>
-    <p>Enter the event password to access the HUNT X competition rounds.</p>
-    <form class="access-form" id="access-form">
-      <label for="competition-password">EVENT PASSWORD</label>
-      <input id="competition-password" type="password" autocomplete="current-password" required autofocus>
-      <p class="access-error" id="access-error" role="alert" aria-live="polite"></p>
-      <button class="btn btn-primary" type="submit" style="justify-content:center;">Unlock Rounds →</button>
-    </form>
-  </div>
-</section>
 
 <header>
   <nav class="nav wrap">
@@ -385,123 +351,111 @@ footer .wrap{ display:flex; justify-content:space-between; align-items:center; f
       <a href="index.html" data-page="index.html">Home</a>
       <a href="rounds.html" data-page="rounds.html">Competition Rounds</a>
       <a href="rules.html" data-page="rules.html">Rules</a>
+      <a href="https://forms.gle/yzgovtafa8ay8K3Y6" class="btn btn-primary">Register →</a>
     </div>
   </nav>
 </header>
 
 <main>
-  <section class="hero" style="padding-bottom:40px;">
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-eyebrow"><span class="tag">// ALL ROUNDS OPEN</span></div>
-      <h1 style="font-size:clamp(38px,6vw,64px);">Competition Rounds</h1>
-      <p class="hero-sub">Four disciplines. One champion. Select a round below and start your HUNT X challenge.</p>
-    </div>
-  </section>
-
-  <section class="section" style="border-top:none; padding-top:0;">
-    <div class="wrap" style="display:flex; flex-direction:column; gap:20px;" id="rounds-list">
-
-      <div class="hud round-card c-prompt">
-        <span class="bl"></span><span class="br"></span>
-        <div class="stage-icon icon-prompt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h14v11H9l-4 4v-15Z"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg></div>
-        <div>
-          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;"><span class="stage-index" style="color:var(--prompt);">ROUND 01 / PROMPT</span></div>
-          <h3 style="font-size:20px; margin-bottom:6px;">Prompt Engineering</h3>
-          <p style="font-size:14px;">Transform a brief into a precise AI instruction. Clear thinking and strong structure earn the edge.</p>
-          <div class="stage-meta" style="border-top:none; padding-top:10px; margin-top:10px; flex-wrap:wrap;"><span>✦ AI STRATEGY</span><span>◈ OUTPUT-SCORED</span></div>
-        </div>
+      <h1>HUNT&nbsp;X</h1>
+      <p class="hero-sub">Test your prompt engineering, debugging, frontend creativity, and problem-solving abilities in a four-round technical competition. Prompt with precision. Track down what's broken. Build what's asked. Solve what's hidden.</p>
+      <div class="hero-cta">
+        <a href="https://forms.gle/yzgovtafa8ay8K3Y6" class="btn btn-primary">Register →</a>
         <a href="rules.html" class="btn btn-ghost">View Rules</a>
       </div>
 
-      <div class="hud round-card c-debug">
-        <span class="bl"></span><span class="br"></span>
-        <div class="stage-icon icon-debug" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 9h6v10H9zM12 9V5M8 5l2 2M16 5l-2 2M9 12H5M9 16H5M15 12h4M15 16h4M9 19l-2 2M15 19l2 2"/><path d="M9 9h6"/></svg></div>
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <pre><span class="kw">function</span> <span class="fn">huntX</span>(you) {
+  <span class="kw">const</span> skills = [<span class="str">"debug"</span>, <span class="str">"build"</span>, <span class="str">"solve"</span>];
+  <span class="kw">return</span> skills.every(s =&gt; you.mastered(s))
+    ? <span class="str">"champion"</span>
+    : <span class="str">"keep hunting"</span>;
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="stages">
+    <div class="wrap">
+      <div class="section-head">
         <div>
-          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
-            <span class="stage-index" style="color:var(--debug);">ROUND 02 / DEBUG</span>
-          </div>
-          <h3 style="font-size:20px; margin-bottom:6px;">Debugging Challenge</h3>
-          <p style="font-size:14px;">Hunt down bugs in broken code under a ticking clock. Precision and speed decide the winner.</p>
-          <div class="stage-meta" style="border-top:none; padding-top:10px; margin-top:10px; flex-wrap:wrap;">
-            <span>⏱ 20 MIN LIMIT</span><span>🎯 100 PTS MAX</span>
-          </div>
+          <div class="section-num">// 04 ROUNDS</div>
+          <h2>Four rounds. One champion.</h2>
         </div>
-        <a href="rounds/round-debug.html" class="btn btn-primary">Start →</a>
+        <p class="section-desc">Each round tests a different discipline. Clear all four, in order, to be crowned HUNT X champion.</p>
       </div>
 
-      <div class="hud round-card c-build">
-        <span class="bl"></span><span class="br"></span>
-        <div class="stage-icon icon-build" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M8 13l2.5-2.5L13 13l1.5-1.5L18 15"/></svg></div>
-        <div>
-          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
-            <span class="stage-index" style="color:var(--build);">ROUND 03 / BUILD</span>
+      <div class="stages">
+        <div class="hud c-prompt stage-card">
+          <span class="bl"></span><span class="br"></span>
+          <div class="stage-index" style="color:var(--prompt)">ROUND 01 / PROMPT</div>
+          <div class="stage-icon icon-prompt" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4.5h14v11H9l-4 4v-15Z"/><path d="M8.5 8.5h7M8.5 11.5h4"/></svg>
           </div>
-          <h3 style="font-size:20px; margin-bottom:6px;">Frontend Development</h3>
-          <p style="font-size:14px;">Recreate a pixel-accurate, responsive UI from a reference design with live preview grading.</p>
-          <div class="stage-meta" style="border-top:none; padding-top:10px; margin-top:10px; flex-wrap:wrap;">
-            <span>⏱ 20 MIN LIMIT</span><span>🎯 150 PTS MAX</span>
-          </div>
+          <h3>Prompt Engineering</h3>
+          <p>Turn a brief into clear, effective AI prompts. Strategy, structure, and precision set the pace.</p>
+          <div class="stage-meta"><span>✦ AI STRATEGY</span><span>◈ OUTPUT-SCORED</span></div>
         </div>
-        <a href="rounds/round-frontend.html" class="btn btn-primary">Start →</a>
-      </div>
 
-      <div class="hud round-card c-solve">
-        <span class="bl"></span><span class="br"></span>
-        <div class="stage-icon icon-solve" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v.35A3.5 3.5 0 0 0 6 9.8v.7A3.5 3.5 0 0 0 8 13.7V15a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-1.3a3.5 3.5 0 0 0 2-3.2v-.7a3.5 3.5 0 0 0-3-3.45V6a3 3 0 0 0-3-3Z"/><path d="M9 10h6M12 7v7M10 18v3h4v-3"/></svg></div>
-        <div>
-          <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
-            <span class="stage-index" style="color:var(--solve);">ROUND 04 / SOLVE</span>
+        <div class="hud c-debug stage-card">
+          <span class="bl"></span><span class="br"></span>
+          <div class="stage-index" style="color:var(--debug)">ROUND 02 / DEBUG</div>
+          <div class="stage-icon icon-debug" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 9h6v10H9zM12 9V5M8 5l2 2M16 5l-2 2M9 12H5M9 16H5M15 12h4M15 16h4M9 19l-2 2M15 19l2 2"/><path d="M9 9h6"/></svg>
           </div>
-          <h3 style="font-size:20px; margin-bottom:6px;">Final Problem Solving</h3>
-          <p style="font-size:14px;">A LeetCode-style algorithmic gauntlet with hidden test cases and real-time scoring.</p>
-          <div class="stage-meta" style="border-top:none; padding-top:10px; margin-top:10px; flex-wrap:wrap;">
-            <span>⏱ 20 MIN LIMIT</span><span>🎯 200 PTS MAX</span>
-          </div>
+          <h3>Debugging Challenge</h3>
+          <p>Hunt down bugs in broken code under a ticking clock. Precision and speed decide the winner.</p>
+          <div class="stage-meta"><span>⏱ TIMED</span><span>⚡ ACCURACY-SCORED</span></div>
         </div>
-        <a href="rounds/round-solve.html" class="btn btn-primary">Start →</a>
-      </div>
 
+        <div class="hud c-build stage-card">
+          <span class="bl"></span><span class="br"></span>
+          <div class="stage-index" style="color:var(--build)">ROUND 03 / BUILD</div>
+          <div class="stage-icon icon-build" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 6h.01M10 6h.01M8 13l2.5-2.5L13 13l1.5-1.5L18 15"/></svg>
+          </div>
+          <h3>Frontend Development</h3>
+          <p>Recreate a pixel-accurate, responsive UI from a reference design with live preview grading.</p>
+          <div class="stage-meta"><span>🖥 LIVE PREVIEW</span><span>📐 PIXEL-GRADED</span></div>
+        </div>
+
+        <div class="hud c-solve stage-card">
+          <span class="bl"></span><span class="br"></span>
+          <div class="stage-index" style="color:var(--solve)">ROUND 04 / SOLVE</div>
+          <div class="stage-icon icon-solve" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v.35A3.5 3.5 0 0 0 6 9.8v.7A3.5 3.5 0 0 0 8 13.7V15a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3v-1.3a3.5 3.5 0 0 0 2-3.2v-.7a3.5 3.5 0 0 0-3-3.45V6a3 3 0 0 0-3-3Z"/><path d="M9 10h6M12 7v7M10 18v3h4v-3"/></svg>
+          </div>
+          <h3>Final Problem Solving</h3>
+          <p>A LeetCode-style algorithmic gauntlet with hidden test cases and real-time scoring.</p>
+          <div class="stage-meta"><span>🧪 HIDDEN TESTS</span><span>📡 REALTIME</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="hud gradient-frame" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+        <span class="bl"></span><span class="br"></span>
+        <div>
+          <div class="section-num">// READY WHEN YOU ARE</div>
+          <h2 style="font-size:26px;">Every round is unlocked and ready to go.</h2>
+        </div>
+        <a href="rounds.html" class="btn btn-primary">View Rounds →</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span class="foot-note">HUNT X © 2026 </span>
+    <span class="foot-note">HUNT X © 2026</span>
   </div>
 </footer>
 
-<script src="js/store.js"></script>
-<script>
-  // Update displayed time limits from store and wire access form
-  (function () {
-    const data = huntxLoad();
-    try {
-      const debugCard = document.querySelector('.round-card.c-debug .stage-meta span');
-      const buildCard = document.querySelector('.round-card.c-build .stage-meta span');
-      const solveCard = document.querySelector('.round-card.c-solve .stage-meta span');
-      if (debugCard) debugCard.textContent = `⏱ ${data.rounds.debug.timeLimitMin} MIN LIMIT`;
-      if (buildCard) buildCard.textContent = `⏱ ${data.rounds.build.timeLimitMin} MIN LIMIT`;
-      if (solveCard) solveCard.textContent = `⏱ ${data.rounds.solve.timeLimitMin} MIN LIMIT`;
-    } catch (e) { /* ignore */ }
-
-    document.getElementById('access-form').addEventListener('submit', function (event) {
-      event.preventDefault();
-      const password = document.getElementById('competition-password');
-      const error = document.getElementById('access-error');
-
-      if (password.value === 'XY!912') {
-        sessionStorage.setItem('huntx-rounds-access', 'granted');
-        document.documentElement.classList.remove('rounds-locked');
-        password.value = '';
-        return;
-      }
-
-      error.textContent = 'Incorrect password. Please try again.';
-      password.select();
-    });
-  })();
-</script>
 <script src="js/common.js"></script>
 </body>
 </html>
