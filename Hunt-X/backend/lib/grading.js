@@ -7,7 +7,7 @@ async function gradeDebug(lang, code) {
   for (let i = 0; i < hiddenTests.length; i++) {
     const test = hiddenTests[i];
     const run = await runCode({ lang, code, input: test.input });
-    const actual = run.status === 'success' ? (run.output || '').trim() : null;
+    const actual = run.status === 'success' ? (run.output || '').replace(/\r\n/g, '\n').trim() : null;
     const pass = actual === test.expect;
     results.push({ index: i + 1, pass, error: run.status === 'error' ? run.error : undefined });
   }

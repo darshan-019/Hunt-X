@@ -1,9 +1,168 @@
 const DEBUG_LANGUAGES = {
-  C: { mode: 'text/x-csrc', code: '#include <stdio.h>\n\nint main(void) {\n  int n, value, total = 0;\n  scanf("%d", &n);\n  for (int i = 0; i <= n; i++) {\n    scanf("%d", &value);\n    total += value;\n  }\n  printf("%d\\n", total);\n  return 0;\n}' },
-  Cpp: { mode: 'text/x-c++src', code: '#include <iostream>\nusing namespace std;\n\nint main() {\n  int n, value, total = 0;\n  cin >> n;\n  for (int i = 0; i <= n; i++) {\n    cin >> value;\n    total += value;\n  }\n  cout << total << "\\n";\n}' },
-  Java: { mode: 'text/x-java', code: 'import java.util.*;\n\nclass Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    int n = in.nextInt(), total = 0;\n    for (int i = 0; i <= n; i++) total += in.nextInt();\n    System.out.println(total);\n  }\n}' },
-  Python: { mode: 'python', code: 'n = int(input())\nvalues = list(map(int, input().split()))\ntotal = 0\nfor i in range(n + 1):\n    total += values[i]\nprint(total)' },
-  JavaScript: { mode: 'javascript', code: "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = data[0];\nlet total = 0;\nfor (let i = 1; i <= n + 1; i++) total += data[i];\nconsole.log(total);" }
+  C: {
+    mode: 'text/x-csrc',
+    code: `#include <stdio.h>
+
+int main() {
+
+    int maths = 78;
+    int physics = 85;
+    int programming = 92;
+    int english = 74;
+
+    int total;
+    float percentage;
+
+    total = maths + physics * programming - english;
+
+    percentage = total / 500 * 100;
+
+    printf("Total Marks: %d\\n", total);
+    printf("Percentage: %.2f%%\\n", percentage);
+
+    if (percentage >= 60)
+        printf("Grade: B\\n");
+    else if (percentage >= 75)
+        printf("Grade: A\\n");
+    else if (percentage >= 90)
+        printf("Grade: A+\\n");
+    else
+        printf("Grade: C\\n");
+
+    return 0;
+}`
+  },
+
+  Cpp: {
+    mode: 'text/x-c++src',
+    code: `#include <iostream>
+using namespace std;
+
+int main() {
+
+    int maths = 78;
+    int physics = 85;
+    int programming = 92;
+    int english = 74;
+
+    int total;
+    float percentage;
+
+    total = maths + physics * programming - english;
+
+    percentage = total / 500 * 100;
+
+    cout << "Total Marks: " << total << endl;
+    cout << "Percentage: " << percentage << "%" << endl;
+
+    if (percentage >= 60) {
+        cout << "Grade: B" << endl;
+    }
+    else if (percentage >= 75) {
+        cout << "Grade: A" << endl;
+    }
+    else if (percentage >= 90) {
+        cout << "Grade: A+" << endl;
+    }
+    else {
+        cout << "Grade: C" << endl;
+    }
+
+    return 0;
+}`
+  },
+
+  Java: {
+    mode: 'text/x-java',
+    code: `public class Main {
+
+    public static void main(String[] args) {
+
+        int maths = 78;
+        int physics = 85;
+        int programming = 92;
+        int english = 74;
+
+        int total;
+        float percentage;
+
+        total = maths + physics * programming - english;
+
+        percentage = total / 500 * 100;
+
+        System.out.println("Total Marks: " + total);
+        System.out.printf("Percentage: %.2f%%\\n", percentage);
+
+        if (percentage >= 60) {
+            System.out.println("Grade: B");
+        }
+        else if (percentage >= 75) {
+            System.out.println("Grade: A");
+        }
+        else if (percentage >= 90) {
+            System.out.println("Grade: A+");
+        }
+        else {
+            System.out.println("Grade: C");
+        }
+    }
+}`
+  },
+
+  Python: {
+    mode: 'python',
+    code: `maths = 78
+physics = 85
+programming = 92
+english = 74
+
+total = maths + physics * programming - english
+
+percentage = total / 500 * 100
+
+print("Total Marks:", total)
+print(f"Percentage: {percentage:.2f}%")
+
+if percentage >= 60:
+    print("Grade: B")
+elif percentage >= 75:
+    print("Grade: A")
+elif percentage >= 90:
+    print("Grade: A+")
+else:
+    print("Grade: C")`
+  },
+
+  JavaScript: {
+    mode: 'javascript',
+    code: `const maths = 78;
+const physics = 85;
+const programming = 92;
+const english = 74;
+
+let total;
+let percentage;
+
+total = maths + physics * programming - english;
+
+percentage = Math.floor(total / 500 * 100);
+
+console.log("Total Marks: " + total);
+console.log("Percentage: " + percentage.toFixed(2) + "%");
+
+if (percentage >= 60) {
+    console.log("Grade: B");
+}
+else if (percentage >= 75) {
+    console.log("Grade: A");
+}
+else if (percentage >= 90) {
+    console.log("Grade: A+");
+}
+else {
+    console.log("Grade: C");
+}`
+  }
 };
 
 function initCompilerRound(languages, round, inputValue) {
@@ -41,6 +200,6 @@ function initCompilerRound(languages, round, inputValue) {
   }
   run.addEventListener('click', () => run_(false)); submit.addEventListener('click', () => run_(true));
 }
-initCompilerRound(DEBUG_LANGUAGES, 'debug', '4\n2 7 11 15');
+initCompilerRound(DEBUG_LANGUAGES, 'debug', '');
 
 huntxInitRoundGate('debug');

@@ -5,9 +5,9 @@
     "timeLimitMin": 20,
     "unlockCode": "DR!02",
     "hiddenTests": [
-      { "input": "4\n2 7 11 15", "expect": "35" },
-      { "input": "3\n1 2 3", "expect": "6" },
-      { "input": "5\n10 20 30 40 50", "expect": "150" }
+      { "input": "", "expect": "Total Marks: 329\nPercentage: 82.25%\nGrade: A" },
+      { "input": "", "expect": "Total Marks: 329\nPercentage: 82.25%\nGrade: A" },
+      { "input": "", "expect": "Total Marks: 329\nPercentage: 82.25%\nGrade: A" }
     ]
   },
   "solve": {
@@ -27,11 +27,11 @@
     "timeLimitMin": 20,
     "unlockCode": "FER!03",
     "checklist": [
-      { "label": "Uses flexbox", "needle": "display:flex" },
-      { "label": "Rounded corners", "needle": "border-radius" },
-      { "label": "Drop shadow", "needle": "box-shadow" },
-      { "label": "Badge element present", "needle": "badge" },
-      { "label": "Button element present", "needle": "<button" }
+      { "label": "Badge text filled in", "needle": "most popular" },
+      { "label": "Heading element present", "needle": "<h2" },
+      { "label": "Description paragraph present", "needle": "<p" },
+      { "label": "Price value filled in", "needle": "29" },
+      { "label": "Button label filled in", "needle": "choose plan" }
     ]
   }
 }
