@@ -15,11 +15,11 @@
     "timeLimitMin": 25,
     "unlockCode": "PS!04",
     "hiddenTests": [
-      { "nums": [2, 7, 11, 15], "target": 9, "expect": [0, 1], "public": true },
-      { "nums": [3, 2, 4], "target": 6, "expect": [1, 2], "public": false },
-      { "nums": [3, 3], "target": 6, "expect": [0, 1], "public": false },
-      { "nums": [1, 5, 3, 9, 2], "target": 11, "expect": [3, 4], "public": false },
-      { "nums": [-3, 4, 3, 90], "target": 0, "expect": [0, 2], "public": false }
+      { "input": "Rahul\n350", "expect": "Customer Name: Rahul\nUnits Consumed: 350\nEnergy Charge: ₹1000.00\nMeter Charge: ₹50.00\nTotal Bill: ₹1050.00", "public": true },
+      { "input": "Asha\n50", "expect": "Customer Name: Asha\nUnits Consumed: 50\nEnergy Charge: ₹75.00\nMeter Charge: ₹50.00\nTotal Bill: ₹125.00", "public": false },
+      { "input": "Karan\n200", "expect": "Customer Name: Karan\nUnits Consumed: 200\nEnergy Charge: ₹400.00\nMeter Charge: ₹50.00\nTotal Bill: ₹450.00", "public": false },
+      { "input": "Meera\n500", "expect": "Customer Name: Meera\nUnits Consumed: 500\nEnergy Charge: ₹1800.00\nMeter Charge: ₹50.00\nTotal Bill: ₹1850.00", "public": false },
+      { "input": "Zoya\n-20", "expect": "Error: Units consumed cannot be negative.", "public": false }
     ]
   },
   "build": {

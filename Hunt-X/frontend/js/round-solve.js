@@ -1,9 +1,9 @@
 const SOLVE_LANGUAGES = {
-  C: { mode: 'text/x-csrc', code: '#include <stdio.h>\n\nint main(void) {\n  int n, target, nums[10000];\n  scanf("%d", &n);\n  for (int i = 0; i < n; i++) scanf("%d", &nums[i]);\n  scanf("%d", &target);\n  for (int i = 0; i < n; i++) for (int j = i + 1; j < n; j++) if (nums[i] + nums[j] == target) { printf("%d %d\\n", i, j); return 0; }\n  return 0;\n}' },
-  Cpp: { mode: 'text/x-c++src', code: '#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nint main() {\n  int n, target; cin >> n;\n  vector<int> nums(n);\n  for (int &x : nums) cin >> x;\n  cin >> target;\n  unordered_map<int, int> seen;\n  for (int i = 0; i < n; i++) {\n    int need = target - nums[i];\n    if (seen.count(need)) { cout << seen[need] << " " << i << "\\n"; return 0; }\n    seen[nums[i]] = i;\n  }\n}' },
-  Java: { mode: 'text/x-java', code: 'import java.util.*;\n\nclass Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    int n = in.nextInt();\n    int[] nums = new int[n];\n    for (int i = 0; i < n; i++) nums[i] = in.nextInt();\n    int target = in.nextInt();\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < n; i++) {\n      int need = target - nums[i];\n      if (seen.containsKey(need)) { System.out.println(seen.get(need) + " " + i); return; }\n      seen.put(nums[i], i);\n    }\n  }\n}' },
-  Python: { mode: 'python', code: 'n = int(input())\nnums = list(map(int, input().split()))\ntarget = int(input())\n\nseen = {}\nfor i, value in enumerate(nums):\n    need = target - value\n    if need in seen:\n        print(seen[need], i)\n        break\n    seen[value] = i' },
-  JavaScript: { mode: 'javascript', code: "const fs = require('fs');\nconst data = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = data[0], nums = data.slice(1, n + 1), target = data[n + 1];\nconst seen = new Map();\nfor (let i = 0; i < nums.length; i++) {\n  const need = target - nums[i];\n  if (seen.has(need)) { console.log(seen.get(need), i); break; }\n  seen.set(nums[i], i);\n}" }
+  C: { mode: 'text/x-csrc', code: '' },
+  Cpp: { mode: 'text/x-c++src', code: '' },
+  Java: { mode: 'text/x-java', code: '' },
+  Python: { mode: 'python', code: '' },
+  JavaScript: { mode: 'javascript', code: '' }
 };
 
 function initCompilerRound(languages, round, inputValue) {
@@ -51,6 +51,6 @@ function initCompilerRound(languages, round, inputValue) {
   submit.addEventListener('click', () => execute(true));
 }
 
-initCompilerRound(SOLVE_LANGUAGES, 'solve', '4\n2 7 11 15\n9');
+initCompilerRound(SOLVE_LANGUAGES, 'solve', 'Rahul\n350');
 
 huntxInitRoundGate('solve');

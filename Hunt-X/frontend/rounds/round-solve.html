@@ -53,14 +53,20 @@
             <section class="panel">
                 <div class="panel-head"><span><b>Problem 1 of 1</b></span><span class="diff">Medium</span></div>
                 <div class="prob-body">
-                    <h2>Pair Sum</h2>
-                    <p>Given an array of integers and a target, print the indices of two different values that add up to
-                        the target.</p>
-                    <div class="example"><b>Input format</b><br>Line 1: number of values <code>n</code><br>Line 2:
-                        <code>n</code> space-separated integers<br>Line 3: target integer</div>
-                    <div class="example"><b>Example</b><br>Input:<br>4<br>2 7 11 15<br>9<br>Output:<br>0 1</div>
-                    <div class="constraints">CONSTRAINTS<br>• 2 ≤ n ≤ 10<sup>4</sup><br>• Exactly one valid answer
-                        exists</div>
+                    <h2>Electricity Bill Calculator</h2>
+                    <p>Given a customer's name and the number of units of electricity consumed, calculate the bill
+                        using tiered energy rates plus a fixed meter charge, then print the breakdown.</p>
+                    <div class="example"><b>Input format</b><br>Line 1: customer name<br>Line 2: units consumed
+                        (integer)</div>
+                    <div class="example"><b>Rates</b><br>• First 100 units → ₹1.50 per unit<br>• Next 100 units
+                        (101–200) → ₹2.50 per unit<br>• Next 200 units (201–400) → ₹4.00 per unit<br>• Above 400
+                        units → ₹6.00 per unit<br>• Fixed meter charge → ₹50.00</div>
+                    <div class="example"><b>Example</b><br>Input:<br>Rahul<br>350<br>Output:<br>Customer Name:
+                        Rahul<br>Units Consumed: 350<br>Energy Charge: ₹1000.00<br>Meter Charge: ₹50.00<br>Total
+                        Bill: ₹1050.00</div>
+                    <div class="constraints">CONSTRAINTS<br>• If units consumed is negative, print exactly:
+                        <code>Error: Units consumed cannot be negative.</code><br>• All monetary values must be
+                        printed with exactly two decimal places</div>
                 </div>
             </section>
             <section class="panel">
